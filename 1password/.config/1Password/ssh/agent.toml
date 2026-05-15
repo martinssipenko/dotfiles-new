@@ -5,3 +5,7 @@ vault = "Personal"
 [[ssh-keys]]
 item = "Hetzner SSH Key"
 vault = "StackRadar"
+
+[[ssh-keys]]
+item = "AWS StackRadar EC2 SSH Key"
+vault = "StackRadar"
