@@ -5,6 +5,8 @@
 
 if [[ $COLORTERM = gnome-* && $TERM = xterm ]] && infocmp gnome-256color >/dev/null 2>&1; then
     export TERM='gnome-256color';
+elif [[ "$OSTYPE" != darwin* && "$(tput colors 2>/dev/null)" -ge 256 ]]; then
+    : # Keep an already capable TERM (e.g. xterm-rex) on remote Linux hosts.
 elif infocmp xterm-256color >/dev/null 2>&1; then
     export TERM='xterm-256color';
 fi;
@@ -109,6 +111,11 @@ PS1+="\[${bold}\]\n"; # newline
 # PS1+="\[${userStyle}\]\u"; # username
 # PS1+="\[${white}\] at ";
 # PS1+="\[${hostStyle}\]\h"; # host
+# Optional machine label, set by the host's ~/.bashrc on remote machines so
+# it is obvious the shell is not the Mac.
+if [[ -n "${PROMPT_HOST:-}" ]]; then
+    PS1+="\[${red}\]${PROMPT_HOST} ";
+fi;
 PS1+="☁️ " # cloud emoji
 PS1+="\[${green}\]"
 PS1+="\$(echo \${AWS_PROFILE:-default})"

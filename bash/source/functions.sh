@@ -28,10 +28,12 @@ fi;
 # Syntax-highlight JSON strings or files
 # Usage: `json '{"foo":42}'` or `echo '{"foo":42}' | json`
 function json() {
+    local py=python;
+    command -v python > /dev/null 2>&1 || py=python3;
     if [ -t 0 ]; then # argument
-        python -mjson.tool <<< "$*" | pygmentize -l javascript;
+        "$py" -mjson.tool <<< "$*" | pygmentize -l javascript;
     else # pipe
-        python -mjson.tool | pygmentize -l javascript;
+        "$py" -mjson.tool | pygmentize -l javascript;
     fi;
 }
 
@@ -58,10 +60,12 @@ function v() {
 # `o` with no arguments opens the current directory, otherwise opens the given
 # location
 function o() {
+    local opener=open;
+    command -v open > /dev/null 2>&1 || opener=xdg-open;
     if [ $# -eq 0 ]; then
-        open .;
+        "$opener" .;
     else
-        open "$@";
+        "$opener" "$@";
     fi;
 }
 

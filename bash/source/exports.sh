@@ -1,5 +1,9 @@
-# Make subl the default editor.
-export EDITOR='subl -w';
+# Make subl the default editor, falling back to vim where it isn't installed.
+if command -v subl > /dev/null 2>&1; then
+    export EDITOR='subl -w';
+else
+    export EDITOR='vim';
+fi;
 
 # Increase Bash history size. Allow 32³ entries; the default is 500.
 export HISTSIZE='32768';
