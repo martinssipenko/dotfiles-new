@@ -136,7 +136,7 @@
 	],
 	"find_selected_text": true,
 	// "font_face": "JetBrains Mono NL",
-	"font_size": 14,
+	"font_size": 15,
 	"highlight_line": true,
 	"ignored_packages":
 	[
