@@ -73,11 +73,6 @@ function tre() {
     tree -aC -I '.git|node_modules|bower_components' --dirsfirst "$@" | less -FRNX;
 }
 
-opr() {
-    op run --env-file "${OP_ENV_FILE:-$HOME/.config/1Password/op/env}" -- "$@"
-}
-complete -c opr
-
 # Run the repo's bin/workspace helper from the current directory or any parent.
 function ws() {
     local dir="$PWD"
