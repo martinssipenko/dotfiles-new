@@ -1,2 +1,3 @@
 # User-managed local config (created in-place due to stow)
 bash/.config/bash/aliases.local
+git/.config/git/config.local

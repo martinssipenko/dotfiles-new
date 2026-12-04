@@ -1,9 +1,9 @@
 [user]
   name = Martins Sipenko
   email = martins.sipenko@gmail.com
-  signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPIK1CVqd9heIR0jwe8LrSQ3yUayK2WgRq463SVY9EnF
+  signingkey = ~/.ssh/GitHub_SSH_Key.pub
 
-[includeIf "gitdir:~/src/stackradar/"]
+[includeIf "gitdir:~/src/sradar/"]
     path = .gitconfig-stackradar
 
 [alias]
@@ -161,35 +161,29 @@
     log = true
 
 [push]
-    default = upstream
+    default = simple
     autoSetupRemote = true
     # Make `git push` push relevant annotated tags when pushing branches out.
     # followTags = true
 
 # URL shorthands
-
 [url "git@github.com:"]
-
     insteadOf = "gh:"
     pushInsteadOf = "github:"
     pushInsteadOf = "git://github.com/"
 
 [url "git://github.com/"]
-
     insteadOf = "github:"
 
 [url "git@gist.github.com:"]
-
     insteadOf = "gst:"
     pushInsteadOf = "gist:"
     pushInsteadOf = "git://gist.github.com/"
 
 [url "git://gist.github.com/"]
-
     insteadOf = "gist:"
 
 [url "git@heroku.com:"]
-
   insteadOf = "heroku:"
 
 [pull]
@@ -207,5 +201,10 @@
 [gpg]
   format = ssh
 
-[gpg "ssh"]
-  program = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+[branch]
+    autoSetupMerge = simple
+
+# This machine's own settings, kept out of this public repo (git ignores a
+# missing file). Last, so it can override anything above.
+[include]
+	path = ~/.config/git/config.local

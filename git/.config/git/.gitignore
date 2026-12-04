@@ -61,3 +61,5 @@ Desktop.ini
 
 # Sublime
 .phpintel/
+
+**/.claude/settings.local.json
