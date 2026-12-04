@@ -47,3 +47,9 @@ Rerun it after changing bash config. It copies `bash/` and the git config to
 - shows a machine label at the start of the prompt (`PROMPT_HOST`)
 
 To undo on the remote: `cp ~/.bashrc.pre-dotfiles ~/.bashrc && rm ~/.inputrc`.
+
+A machine built by a setup script can instead clone this repo into `~/.dotfiles`
+and run `setup-linux.sh <label>` itself. The Foundry box does that for its
+`martins` and shared accounts (stackradar/foundry `box/setup.sh`, `DOTFILES`),
+following `main`, so a change here reaches it the next time its setup runs.
+Nothing in this repo may hold a secret: it is public, and boxes pull it.
