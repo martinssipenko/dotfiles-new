@@ -1,9 +1,14 @@
+Host github.com
+  IdentityFile ~/.ssh/GitHub_SSH_Key
+  IdentitiesOnly yes
+  IdentityAgent none
+
 Host *
   AddKeysToAgent yes
-  ForwardAgent yes
   IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
   IgnoreUnknown UseKeychain
   UseKeychain yes
-
-# Automatically add all common hosts to the host file as they are connected to.
-StrictHostKeyChecking no
+  # Add a host's key the first time it is seen, and refuse to connect if it
+  # later changes. Agent forwarding stays off (the default): give it to a
+  # host by name if one ever needs it.
+  StrictHostKeyChecking accept-new
