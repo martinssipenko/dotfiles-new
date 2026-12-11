@@ -13,6 +13,7 @@ if [[ "$OSTYPE" == darwin* ]]; then
 fi
 alias g="git"
 alias gs="git s"
+alias h="cd ~/src/sradar/home"
 
 # Detect which `ls` flavor is in use
 if ls --color > /dev/null 2>&1; then # GNU `ls`
